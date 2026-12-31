@@ -1,5 +1,10 @@
 # OpsLedger – AI Refund Processing Agent
 
+## Project Links
+
+- **GitHub Repository:** [OpsLedger](https://github.com/rosie-oops/OpsLedger)
+- **Live Application:** [Launch OpsLedger](https://opsledger-daosrvb73hwmymbq9gp6dj.streamlit.app)
+
 ## Overview
 
 OpsLedger is an AI-powered refund management system that helps
