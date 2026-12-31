@@ -4,6 +4,10 @@ import uuid
 from database import get_connection
 from agent import get_response
 from tools import lookup_order, check_refund_eligibility, process_refund
+from seed import seed_database
+
+# Initialize the database with sample data
+seed_database()
 
 st.set_page_config(
     page_title="OpsLedger",
