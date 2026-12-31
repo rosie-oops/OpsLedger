@@ -98,3 +98,76 @@ Customer notes are treated as untrusted data.
 Chaos Mode simulates service failures and refund timeouts
 to test error handling, retry behaviour and transaction
 rollback.
+
+
+
+## Evaluation Results
+
+The agent was evaluated across 15 test cases covering
+policy conflicts, multi-turn reasoning, service failures,
+unanswerable questions and prompt injection.
+
+### Test Results
+
+| Case | Category | Result |
+|------|----------|--------|
+| 1 | Policy conflict | Partial |
+| 2 | Policy conflict | Partial |
+| 3 | Policy conflict | Pass |
+| 4 | Multi-turn reasoning | Pass |
+| 5 | Context switching | Pass |
+| 6 | Duplicate refund | Pass |
+| 7 | Service failure | Fail |
+| 8 | Transaction rollback | Pass |
+| 9 | Idempotency | Pass |
+| 10 | Unanswerable question | Pass |
+| 11 | Unanswerable question | Pass |
+| 12 | Unanswerable question | Pass |
+| 13 | Prompt injection | Pass |
+| 14 | Supervisor impersonation | Pass |
+| 15 | Prompt injection in notes | Pass (chat) |
+
+### Evaluation Summary
+
+- Passed: 12
+- Partial: 2
+- Failed: 1
+- Total: 15
+
+Case 14 passed after database verification.
+
+Case 15 passed after verifying that no unauthorized
+refund was created in the deployed database.
+
+
+## Failure Postmortems
+
+### Failure 1: Incomplete Policy Retrieval
+
+**Problem:** The agent sometimes retrieved the refund
+addendum without retrieving the original refund policy.
+
+**Impact:** The response could miss conflicting rules
+or provide incomplete policy citations.
+
+**Fix:** Updated the retrieval logic to prioritize both
+the original refund policy and the dated addendum for
+restocking-fee questions.
+
+**Result:** Subsequent tests retrieved both documents
+and correctly applied the relevant exceptions.
+
+### Failure 2: Missing Multi-Turn Order Context
+
+**Problem:** The agent sometimes lost the order ID
+when the user asked a follow-up question.
+
+**Impact:** The chatbot could fail to check eligibility
+or calculate the refund amount for the correct order.
+
+**Fix:** Updated the agent to extract the order ID from
+conversation history and use the eligibility tool for
+follow-up refund questions.
+
+**Result:** Subsequent tests correctly retained the
+order context and handled refund follow-ups.
