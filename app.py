@@ -211,14 +211,14 @@ try:
     with st.expander("📦 Orders Table"):
         st.dataframe(
             [dict(row) for row in orders],
-            use_container_width=True
+            width="stretch"
         )
 
     with st.expander("💰 Refunds Table"):
         if refunds:
             st.dataframe(
                 [dict(row) for row in refunds],
-                use_container_width=True
+                width="stretch"
             )
         else:
             st.info("No refunds recorded yet.")
